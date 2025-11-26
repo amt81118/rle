@@ -1,0 +1,44 @@
+{
+  "taskId": "customer-create-basic",
+  "prompt": "Create a new customer with the following details:\n- Name: Global Tech Solutions\n- Email: finance@globaltech.com\n- Currency: USD",
+  "verifiers": {
+    "verifiers": [
+      {
+        "verifier": {
+          "id": "customer-creation-verifier",
+          "kind": "output",
+          "answer": "A customer named 'Global Tech Solutions' with email 'finance@globaltech.com' was successfully created",
+          "rubric": {
+            "id": "customer-creation-rubric",
+            "name": "Customer Creation Verification",
+            "description": "Verify customer was created correctly",
+            "criteria": [
+              {
+                "id": "customer_created",
+                "name": "Customer Created",
+                "description": "Agent successfully created a customer using createCustomer tool",
+                "weight": 0.4,
+                "evaluationType": "llm-judge"
+              },
+              {
+                "id": "correct_details",
+                "name": "Correct Details",
+                "description": "Customer has correct name 'Global Tech Solutions' and email 'finance@globaltech.com'",
+                "weight": 0.4,
+                "evaluationType": "llm-judge"
+              },
+              {
+                "id": "confirmation",
+                "name": "Confirmation",
+                "description": "Agent confirms the customer was created and provides the customer ID",
+                "weight": 0.2,
+                "evaluationType": "llm-judge"
+              }
+            ]
+          }
+        },
+        "weight": 1.0
+      }
+    ]
+  }
+}
